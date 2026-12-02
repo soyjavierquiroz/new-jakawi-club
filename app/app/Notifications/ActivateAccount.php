@@ -22,6 +22,6 @@ class ActivateAccount extends Notification
         return (new MailMessage)
             ->from(config('mail.from.address'), 'JAKAWI')
             ->subject('¡Bienvenido a JAKAWI! Activa tu cuenta')
-            ->view('mail.activate-account', ['activationUrl' => $url]);
+            ->markdown('mail.activate-account', ['activationUrl' => $url]);
     }
 }

@@ -48,10 +48,10 @@ class AppServiceProvider extends ServiceProvider
         ResetPassword::createUrlUsing(fn (object $user, string $token): string =>
             rtrim(config('app.url'), '/').'/restablecer-password/'.$token.'?'.http_build_query(['email' => $user->email]));
         ResetPassword::toMailUsing(fn (object $user, string $token): MailMessage => (new MailMessage)
-            ->subject('Recupera tu acceso a JAKAWI')
+            ->subject('Recupera el acceso a JAKAWI')
             ->greeting('Hola')
             ->line('Recibimos una solicitud para restablecer tu contraseña.')
-            ->action('Elegir una nueva contraseña', rtrim(config('app.url'), '/').'/restablecer-password/'.$token.'?'.http_build_query(['email' => $user->email]))
+            ->action('RESTABLECER MI CONTRASEÑA', rtrim(config('app.url'), '/').'/restablecer-password/'.$token.'?'.http_build_query(['email' => $user->email]))
             ->line('El enlace vence en 60 minutos y es de un solo uso.')
             ->line('Si no solicitaste este cambio, ignora este mensaje.'));
     }

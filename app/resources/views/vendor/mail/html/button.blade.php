@@ -1,0 +1,2 @@
+@props(['url','color'=>'primary','align'=>'center'])
+<table class="action" align="{{$align}}" width="100%" cellpadding="0" cellspacing="0" role="presentation"><tr><td align="{{$align}}"><table cellpadding="0" cellspacing="0" border="0" role="presentation"><tr><td bgcolor="#ff5a4f" style="background-color:#ff5a4f;border-radius:8px;mso-padding-alt:14px 22px"><a href="{{$url}}" class="button" target="_blank" rel="noopener">{!! $slot !!}</a></td></tr></table></td></tr></table>
