@@ -1,6 +1,7 @@
 @import 'tailwindcss';
 @import './jakawi-fonts.css';
 @import './jakawi-theme.css';
+@import './membership-sales.css';
 
 @source '../js/**/*.tsx';
 @source '../views/**/*.blade.php';
