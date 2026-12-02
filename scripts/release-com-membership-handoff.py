@@ -65,6 +65,8 @@ def deploy():
 def page(path):
  with urllib.request.urlopen('https://jakawi.club'+path,timeout=20) as response:
   body=response.read().decode();assert response.status==200
+ match=re.search(r'<script\b[^>]*data-page="app"[^>]*>(.*?)</script>',body,re.S)
+ if match:return json.loads(match.group(1))
  match=re.search(r'data-page="([^"]+)"',body);assert match, 'Inertia page missing'
  return json.loads(html.unescape(match.group(1)))
 def verify():
