@@ -70,13 +70,18 @@ class WelcomeController extends Controller
         if ($preview) {
             $launch['registration_open'] = false;
         }
+        $membershipOffer = $landing->slug === 'membresia' ? app(\App\Services\ComMembershipOffer::class)->current() : null;
         $social = \App\Support\LandingSeo::forLanding($landing, $preview);
+        if ($landing->slug === 'membresia') {
+            $social['name'] = 'HAZTE JAKAWI PIONERO';
+            $social['short_description'] = '15 meses de beneficios + un producto digital de regalo + ventajas exclusivas'.($membershipOffer ? ' por Bs '.number_format((float) $membershipOffer['amount'], 2, ',', '.') : '').'. Un solo pago anticipado.';
+        }
         if ($request->is('ads/*')) $social['robots'] = 'noindex, nofollow';
         return Inertia::render($landing->slug === 'membresia' ? 'MembershipSales' : 'Welcome', [
             'launch' => $launch,
             'landing' => ['id' => $landing->id, 'slug' => $landing->slug, 'content' => $content, 'preview' => $preview, 'revision' => $landing->revision, 'social' => $social, 'opportunity_image_url' => app(\App\Services\MediaUrl::class)->url($content['webinar']['opportunity']['image']['asset_id'] ?? null, 'opportunity')],
             'referral_code' => $preview ? null : $referrals->current($request)?->referral_code,
-            'membership_offer' => $landing->slug === 'membresia' ? app(\App\Services\ComMembershipOffer::class)->current() : null,
+            'membership_offer' => $membershipOffer,
             'membership_checkout_url' => $landing->slug === 'membresia' ? app(\App\Services\ComMembershipHandoff::class)->url($request) : null,
             'commercial_image_url' => $landing->slug === 'membresia' ? app(\App\Services\MediaUrl::class)->url($content['commercial']['image'] ?? null, 'card') : null,
             'referral_preference' => $request->cookie('jakawi_referral_consent'),

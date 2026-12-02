@@ -15,7 +15,7 @@ class ComMembershipHandoff
         $original = $request->user()?->referred_by_id ? User::find($request->user()->referred_by_id)?->referral_code : null;
         $ref = $original ?? $referrals->current($request)?->referral_code;
         $landing = MarketingLanding::where('slug', 'membresia')->first();
-        $query = ['source' => 'club', 'campaign' => $landing?->published_campaign, 'club_ref' => $ref];
+        $query = ['oferta' => 'pioneer', 'source' => 'club', 'campaign' => $landing?->published_campaign, 'club_ref' => $ref];
         $saved = $request->session()->get('registration_utms.'.$landing?->id, []);
         foreach (['utm_source','utm_medium','utm_campaign','utm_content','utm_term'] as $key) {
             $value = $saved[$key] ?? $request->query($key);
