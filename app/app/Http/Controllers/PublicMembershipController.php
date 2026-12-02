@@ -18,17 +18,10 @@ final class PublicMembershipController extends Controller {
         $code = $request->query('ref', $request->query('club_ref'));
         if (is_string($code)) $referrals->capture($request, $code);
         $purchase = $checkout->current($request);
+        if (!$purchase || $request->boolean('nueva')) return \Inertia\Inertia::location(app(\App\Services\ComMembershipHandoff::class)->url($request));
+        if ($purchase->activated_at) return redirect('/mi-cuenta');
         $unavailable = false;
         $profileIncomplete = false;
-        $active = $request->user() && app(MemberActivation::class)->confirmed($request->user());
-        if ($request->user() && !$purchase && !$active && !$request->isMethod('HEAD')) {
-            try {
-                // Reuse the authenticated profile and the existing serialized creation path.
-                $purchase = $checkout->create($request, $this->buyerData($request));
-            } catch (ValidationException) {
-                $profileIncomplete = true;
-            }
-        }
         if ($purchase && !$request->isMethod('HEAD')) {
             try {
                 $purchase = $checkout->sync($purchase);
@@ -47,7 +40,7 @@ final class PublicMembershipController extends Controller {
         $buyer = $request->user() ? $request->user()->only(['name', 'email', 'phone']) : ($purchase ? array_intersect_key($purchase->intent, array_flip(['name', 'email', 'phone'])) : null);
         return Inertia::render('MembershipCheckout', [
             'buyer' => $buyer, 'signed_in' => (bool) $request->user(),
-            'active' => ($request->user() && app(MemberActivation::class)->confirmed($request->user())) || (bool) $purchase?->activated_at,
+            'active' => false, 'amount' => $purchase->intent['amount'],
             'purchase' => $purchase ? ['status' => $purchase->status, 'qr_ready' => $purchase->qr_ready,
                 'receipt_received' => $purchase->receipt_received || (bool) $purchase->receipt_sha256,
                 'receipt_pending' => $purchase->receipt_pending && !$purchase->activated_at, 'reported' => (bool) $purchase->reported_at || $purchase->payment_confirmed,
@@ -56,13 +49,7 @@ final class PublicMembershipController extends Controller {
         ])->toResponse($request)->withHeaders(['Cache-Control' => 'private, no-store']);
     }
     public function store(Request $request, PublicMembershipCheckout $checkout): RedirectResponse {
-        if ($request->user() && app(MemberActivation::class)->confirmed($request->user())) return redirect($this->destination($request));
-        if (!$checkout->current($request)) {
-            $purchase = $checkout->create($request, $this->buyerData($request));
-        } else $purchase = $checkout->current($request);
-        try { $checkout->sync($purchase); }
-        catch (\RuntimeException) { return redirect($this->destination($request))->with('status', 'No pudimos conectar con el servicio de pagos. Tu compra se conserva. Vuelve a intentarlo.'); }
-        return redirect($this->destination($request));
+        return redirect()->away(app(\App\Services\ComMembershipHandoff::class)->url($request));
     }
     private function destination(Request $request): string {
         $provider = $request->session()->get('ads_provider');

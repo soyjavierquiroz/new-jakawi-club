@@ -4,8 +4,8 @@ import { useEffect, useRef } from 'react';
 import { BrandLogo, ErrorText, Flash, Footer, Arrow } from '../components/UI';
 import { InternationalPhoneInput } from '../components/forms/InternationalPhoneInput';
 type Buyer = { name: string; email: string; phone: string | null };
-type Props = { buyer: Buyer | null; signed_in: boolean; active: boolean; purchase: { status: string; qr_ready: boolean; receipt_received: boolean; receipt_pending: boolean; reported: boolean; payment_confirmed: boolean; beneficiary_name: string | null } | null; recipient: string | null; unavailable: boolean; profile_incomplete: boolean };
-export default function MembershipCheckout({ buyer, signed_in, active, purchase, recipient, unavailable, profile_incomplete }: Props) {
+type Props = { buyer: Buyer | null; signed_in: boolean; active: boolean; purchase: { status: string; qr_ready: boolean; receipt_received: boolean; receipt_pending: boolean; reported: boolean; payment_confirmed: boolean; beneficiary_name: string | null } | null; recipient: string | null; unavailable: boolean; profile_incomplete: boolean; amount: string };
+export default function MembershipCheckout({ buyer, signed_in, active, purchase, recipient, unavailable, profile_incomplete, amount }: Props) {
     const form = useForm({ name: '', email: '', phone: '' });
     const receipt = useForm<{ receipt: File | null }>({ receipt: null });
     const changeAccount = useForm({});
@@ -58,7 +58,7 @@ export default function MembershipCheckout({ buyer, signed_in, active, purchase,
     }}>
         <label className="flex items-start gap-3 text-sm leading-relaxed" htmlFor="payment-confirmed">
             <input id="payment-confirmed" name="payment_confirmed" type="checkbox" autoComplete="off" className="mt-1 h-5 w-5 shrink-0 accent-brand" checked={notice.data.payment_confirmed} disabled={notice.processing} onChange={event => notice.setData('payment_confirmed', event.target.checked)} />
-            <span>Confirmo que ya realicé la transferencia de Bs 100 para activar la membresía JAKAWI de {purchase.beneficiary_name}.</span>
+            <span>Confirmo que ya realicé la transferencia de Bs {amount} para activar la membresía JAKAWI de {purchase.beneficiary_name}.</span>
         </label>
         <button className="btn btn-primary w-full" disabled={!notice.data.payment_confirmed || notice.processing} aria-busy={notice.processing}>Ya pagué · Registrar mi aviso</button>
     </form>
@@ -73,5 +73,5 @@ export default function MembershipCheckout({ buyer, signed_in, active, purchase,
     </form>}
     <ErrorText>{notice.errors.payment_confirmed}</ErrorText><ErrorText>{receipt.errors.receipt}</ErrorText></>}
     </>}
-    </section><aside className="feature-card min-w-0 p-6 sm:p-9"><p className="eyebrow">TU COMPRA</p><h2 className="mt-4 text-xl font-bold">Membresía JAKAWI CLUB</h2><div className="mt-7 flex justify-between gap-4 border-y border-border py-6"><span>Total</span><strong className="text-3xl font-extrabold">Bs 100</strong></div><p className="mt-5 text-sm leading-relaxed text-text-secondary">Pago por QR bancario. La membresía se activa después de verificar tu pago.</p><Link href="/membresia" className="mt-6 inline-block text-sm underline">Ver información de la membresía</Link></aside></div></div></main><Footer capture /></>;
+    </section><aside className="feature-card min-w-0 p-6 sm:p-9"><p className="eyebrow">TU COMPRA</p><h2 className="mt-4 text-xl font-bold">Membresía JAKAWI CLUB</h2><div className="mt-7 flex justify-between gap-4 border-y border-border py-6"><span>Total</span><strong className="text-3xl font-extrabold">Bs {amount}</strong></div><p className="mt-5 text-sm leading-relaxed text-text-secondary">Pago por QR bancario. La membresía se activa después de verificar tu pago.</p><Link href="/membresia" className="mt-6 inline-block text-sm underline">Ver información de la membresía</Link></aside></div></div></main><Footer capture /></>;
 }
