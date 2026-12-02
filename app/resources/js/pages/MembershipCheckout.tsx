@@ -41,7 +41,7 @@ export default function MembershipCheckout({ buyer, signed_in, active, purchase,
     <div><p className="label">WhatsApp / teléfono</p><InternationalPhoneInput onChange={value => form.setData('phone', value)} onBlur={() => {}} error={form.errors.phone} /><ErrorText>{form.errors.phone}</ErrorText></div>
     <p className="text-xs leading-relaxed text-text-secondary">Usaremos tus datos para gestionar tu compra y tu cuenta. Consulta el <Link href="/privacidad" className="underline">acuerdo de privacidad</Link>.</p>
     <button className="btn btn-primary w-full" disabled={form.processing} aria-busy={form.processing}>Continuar al pago <Arrow /></button>
-    </form><p className="mt-5 text-center text-sm text-text-secondary">¿Ya tienes cuenta? <Link href="/login" className="font-semibold underline">Ingresar</Link></p></>}
+    </form><p className="mt-5 text-center text-sm text-text-secondary">¿Ya tienes cuenta? <Link href="/login" className="font-semibold underline">Iniciar sesión</Link></p></>}
     {purchase && <>{buyer && !signed_in && <div className="my-6 break-words border-y border-border py-4 text-sm"><p className="font-bold">{buyer.name}</p><p>{buyer.email}</p><p>{buyer.phone}</p></div>}
     {purchase.status === 'rejected' && <p className="message mb-5" role="status">No pudimos validar el comprobante anterior. Revisa tu pago y envía el comprobante correcto.</p>}
     {reported && !active && !review ? <div role="status" className="mt-6">

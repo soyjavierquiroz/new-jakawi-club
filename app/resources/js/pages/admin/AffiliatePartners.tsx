@@ -1,3 +1,4 @@
+import { displayLabel } from '../../lib/display-label';
 import AdminLayout from '../../components/admin/AdminLayout';
 import { Head, useForm, Link } from '@inertiajs/react';
 import { ErrorText } from '../../components/UI';
@@ -5,7 +6,7 @@ import type { FormEvent } from 'react';
 type Partner = { id: number; partner_id: string; name: string; status: string; com_url: string; code: string; access: {uuid: string; name: string}[] };
 function PartnerCard({p}: {p: Partner}) {
  const form = useForm({partner_id:p.partner_id,name:p.name,status:p.status,com_url:p.com_url});
- return <article className="feature-card min-w-0"><h2 className="text-xl font-bold">{p.name} · COM {p.partner_id}</h2><p className="mt-2">{p.status}</p><button className="btn btn-secondary mt-4" onClick={()=>{form.transform(d=>({...d,status:d.status==='enabled'?'disabled':'enabled'}));form.post('/admin/partners-afiliados');}}>{p.status==='enabled'?'DESHABILITAR':'HABILITAR'}</button><h3 className="mt-6 font-bold">Enlaces empresariales</h3>{['carta','checkout','com'].map(t=><a key={t} className="mt-3 block break-all text-sm underline" href={`/a/${p.code}/${t}`}>{window.location.origin}/a/{p.code}/{t}</a>)}<p className="mt-5 text-sm">Owner, manager y permisos económicos se validan en JAKAWI.COM en cada consulta.</p>{p.access.length > 0 && <details className="mt-5"><summary className="text-sm font-semibold">Asignaciones históricas sin efecto de autorización</summary>{p.access.map(a=><p key={a.uuid} className="mt-3 break-words text-sm">{a.name}</p>)}</details>}</article>;
+ return <article className="feature-card min-w-0"><h2 className="text-xl font-bold">{p.name} · COM {p.partner_id}</h2><p className="mt-2">{displayLabel(p.status)}</p><button className="btn btn-secondary mt-4" onClick={()=>{form.transform(d=>({...d,status:d.status==='enabled'?'disabled':'enabled'}));form.post('/admin/partners-afiliados');}}>{p.status==='enabled'?'DESHABILITAR':'HABILITAR'}</button><h3 className="mt-6 font-bold">Enlaces empresariales</h3>{['carta','checkout','com'].map(t=><a key={t} className="mt-3 block break-all text-sm underline" href={`/a/${p.code}/${t}`}>{window.location.origin}/a/{p.code}/{t}</a>)}<p className="mt-5 text-sm">Owner, manager y permisos económicos se validan en JAKAWI.COM en cada consulta.</p>{p.access.length > 0 && <details className="mt-5"><summary className="text-sm font-semibold">Asignaciones históricas sin efecto de autorización</summary>{p.access.map(a=><p key={a.uuid} className="mt-3 break-words text-sm">{a.name}</p>)}</details>}</article>;
 }
 export default function AffiliatePartners({partners}:{partners:Partner[]}) {
  const form=useForm({partner_id:'',name:'',com_url:'',status:'disabled'});

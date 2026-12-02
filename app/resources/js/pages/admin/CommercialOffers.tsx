@@ -11,7 +11,7 @@ function OfferControl({ offer }: { offer: CatalogOffer }) {
     return <article className="feature-card min-w-0" data-offer-key={offer.key}>
         <div className="flex flex-wrap justify-between gap-3"><h2 className="text-xl font-extrabold">{offer.name}</h2><p className="text-sm font-semibold">{catalogStates[offer.effective_state]}</p></div>
         <p className="mt-3 break-all text-sm">Origen: {offer.source.toUpperCase()} · {offer.source_id} · {offer.category || 'Sin categoría'}</p>
-        <p className="mt-2 text-sm text-text-secondary">Publicación: {offer.publication_status} · Landing: {offer.landing_status} · Disponibilidad: {offer.availability_status}</p>
+        <p className="mt-2 text-sm text-text-secondary">Publicación: {offer.publication_status} · Página de campaña: {offer.landing_status} · Disponibilidad: {offer.availability_status}</p>
         <p className="mt-2 text-sm text-text-secondary">Última sincronización: {offer.last_synced_at ? economicDate(offer.last_synced_at) : 'Pendiente'}</p>
         <p className="mt-3 break-all text-sm text-text-secondary">Destino de origen: {offer.destination_url}</p>
         <form className="mt-5 flex flex-wrap items-center gap-4" onSubmit={event => { event.preventDefault(); form.put(`/admin/ofertas-comerciales/${encodeURIComponent(offer.key)}`, { preserveScroll: true }); }}>

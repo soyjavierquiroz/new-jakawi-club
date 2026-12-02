@@ -72,7 +72,7 @@ class AuthController extends Controller
         $data = $request->validate(['email' => ['required', 'email', 'max:254']]);
         $mail->send($data['email']);
 
-        return back()->with('status', 'Si podemos atender la solicitud, recibirás un enlace por correo. Revisa también spam.');
+        return back()->with('status', 'Si tu cuenta está registrada, recibirás un enlace para recuperar tu acceso. Revisa también la carpeta de correo no deseado.');
     }
 
     public function activation(Request $request, string $token): Response
@@ -129,7 +129,7 @@ class AuthController extends Controller
         ], [
             'password.*' => 'Usa al menos 12 caracteres, letras y números, y confirma la contraseña.',
             'token.*' => 'El enlace no es válido. Solicita uno nuevo.',
-            'email.*' => 'Escribe un correo electrónico válido.',
+            'email.*' => 'Ingresa un correo electrónico válido.',
         ]);
 
         $activatedUser = null;
