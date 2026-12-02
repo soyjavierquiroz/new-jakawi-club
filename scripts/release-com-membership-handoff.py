@@ -8,7 +8,8 @@ W=pathlib.Path('/srv/workspaces/jakawi/club/com-membership-handoff-evidence')
 PACKAGE=pathlib.Path('/srv/workspaces/jakawi/club/package-com-membership-handoff')
 BASE='5b970b7eebbe98956a1daaf9e5cc70544ea4a002'
 def run(args,data=None):
- p=subprocess.run(args,input=data,stdout=subprocess.PIPE,stderr=subprocess.PIPE)
+ # Git publishes readable source in the bind mount; evidence keeps the private umask.
+ p=subprocess.run(args,input=data,stdout=subprocess.PIPE,stderr=subprocess.PIPE,umask=0o022 if args[0]=='git' else -1)
  if p.returncode:
   (W/'last-error.private.log').write_bytes(p.stdout+p.stderr)
   raise RuntimeError('Release command failed; see private evidence log')
