@@ -1,6 +1,17 @@
 #!/usr/bin/env bash
 set -euo pipefail
 cd /opt/sites/jakawi.club
+# Serialize manual and timer invocations. Recover only stopped disposable workers;
+# an active worker owns its queue reservations and must finish normally.
+exec 9>/run/lock/jakawi-club-crm.lock
+flock -n 9 || exit 0
+worker_state=$(docker inspect --format '{{.State.Status}}' jakawi-club-crm-worker 2>/dev/null) || worker_state=missing
+case "$worker_state" in
+  created|exited) docker rm jakawi-club-crm-worker >/dev/null ;;
+  running|restarting|paused) exit 0 ;;
+  missing) ;;
+  *) echo "CRM worker state requires inspection: $worker_state" >&2; exit 1 ;;
+esac
 # One short-lived worker, the existing Laravel database queue and private credentials.
 docker run --rm --name jakawi-club-crm-worker \
   --network jakawi-club-private --network jakawi-club-egress \
