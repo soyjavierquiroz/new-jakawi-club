@@ -35,5 +35,16 @@
   "EXPIRED": "Vencido",
   "CANCELLED": "Cancelado",
   "FAILED": "No completado",
-  "PROCESSING": "En proceso"
+  "PROCESSING": "En proceso",
+  "This action is unauthorized.": "No tienes permiso para realizar esta acción.",
+  "Unauthenticated.": "Inicia sesión para continuar.",
+  "CSRF token mismatch.": "Tu sesión venció. Actualiza la página e inténtalo nuevamente.",
+  "Showing": "Mostrando",
+  "to": "a",
+  "of": "de",
+  "results": "resultados",
+  "Go to page :page": "Ir a la página :page",
+  "Pagination Navigation": "Paginación",
+  "Previous": "Anterior",
+  "Next": "Siguiente"
 }
